@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anishma & Prabin · Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to the wedding of J. Anishma John & D. Prabin — 28th December 2026, St. Antony's Church, Pullani.">
+<meta name="theme-color" content="#3a0713">
+<meta property="og:title" content="Anishma & Prabin · Wedding Invitation">
+<meta property="og:description" content="Please join us and bless the couple! 28th December 2026 · St. Antony's Church, Pullani">
+<meta property="og:image" content="assets/couple.jpg">
+<link rel="preload" href="fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- ============ INTRO GATE : 3D ENVELOPE ============ -->
+<button class="gate" id="gate" aria-label="Tap to open the wedding invitation">
+  <div class="gate-stars" id="gateStars"></div>
+  <p class="gate-top">By the grace of God</p>
+  <div class="env-scene">
+    <div class="env-float">
+      <div class="env" id="env">
+        <div class="env-back"></div>
+        <div class="env-card">
+          <div class="ec-inner">
+            <span class="ec-cross">✝</span>
+            <span class="ec-small">The Wedding of</span>
+            <span class="ec-names">Anishma <i>&</i> Prabin</span>
+            <span class="ec-date">28 · 12 · 2026</span>
+          </div>
+        </div>
+        <div class="pocket"><div class="pocket-shape"></div></div>
+        <div class="flap"><div class="flap-shape"></div></div>
+        <div class="seal"><span>A<small>&</small>P</span></div>
+      </div>
+    </div>
+  </div>
+  <h1 class="gate-title">You are Invited</h1>
+  <p class="gate-tap"><span></span>Tap to open</p>
+</button>
+
+<!-- ============ FIXED UI ============ -->
+<div class="progress" id="progress"></div>
+<button class="music" id="music" aria-label="Toggle music" aria-pressed="false">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+<canvas id="petals" aria-hidden="true"></canvas>
+<audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="serial-lights" id="serialLights" aria-hidden="true"></div>
+    <div class="side-lights left" id="sideLightsL" aria-hidden="true"></div>
+    <div class="side-lights right" id="sideLightsR" aria-hidden="true"></div>
+    <div class="hearts" id="heartsHero"></div>
+    <div class="flora tl" data-speed="-0.08"></div>
+    <div class="flora tr" data-speed="-0.08"></div>
+    <div class="flora bl" data-speed="0.05"></div>
+    <div class="flora br" data-speed="0.05"></div>
+
+    <div class="hero-inner">
+      <div class="cross-orn r" style="--d:.1s">
+        <svg viewBox="0 0 40 56" width="30"><path d="M17 2h6v16h14v6H23v30h-6V24H3v-6h14z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <p class="eyebrow r" style="--d:.25s">With the blessings of God<br>and our families</p>
+
+      <div class="portrait-wrap r zoom" style="--d:.4s" data-tilt-global>
+        <div class="portrait-glow"></div>
+        <div class="portrait-hearts"><i style="--s:22px;left:-16px;top:16%;--dl:0s">♥</i><i style="--s:16px;right:-14px;top:34%;--dl:-1.5s">♥</i><i style="--s:26px;right:-18px;bottom:14%;--dl:-3s">♥</i><i style="--s:14px;left:-12px;bottom:28%;--dl:-2.2s">♥</i></div>
+        <div class="portrait-frame">
+          <div class="portrait-bezel">
+            <div class="portrait-mat">
+              <div class="portrait-photo">
+                <img src="assets/couple.jpg" alt="Anishma and Prabin" width="530" height="500">
+                <div class="portrait-shine"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portrait-crest" aria-hidden="true">✦</div>
+        </div>
+      </div>
+
+      <blockquote class="verse r" style="--d:.55s">
+        “The Lord has done great things for us,<br>and we are filled with joy.”
+        <cite>— Psalm 126:3</cite>
+      </blockquote>
+
+      <h2 class="names" aria-label="Anishma John and Prabin">
+        <span class="nm split" data-text="J. Anishma John"></span>
+        <span class="with r" style="--d:1.5s"><b></b>with <span class="hrt">♥</span><b></b></span>
+        <span class="nm split" data-text="D. Prabin" data-delay="1.7"></span>
+      </h2>
+
+      <p class="date-line r" style="--d:2.3s">28 · December · 2026</p>
+
+      <div class="scroll-cue r" style="--d:2.6s"><span>Scroll</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============ INVITATION TEXT + 3D RINGS ============ -->
+  <section class="invite" id="invite">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">With the blessings of God and our families</p>
+      <div class="parents reveal">
+        <p class="p-name">Mr. M. Johnson <em>&</em> Mrs. J. Rani Alfonza</p>
+      </div>
+      <p class="lead reveal">cordially invite you and your family to celebrate the wedding of their beloved daughter</p>
+
+      <div class="rings-stage reveal zoom">
+        <canvas id="rings" aria-label="3D golden wedding rings and a cross"></canvas>
+        <div class="ring-fallback" aria-hidden="true">💍</div>
+      </div>
+
+      <h3 class="big-name reveal blur">J. Anishma John</h3>
+      <div class="amp reveal"><span></span><em>with <b class="hrt-s">♥</b></em><span></span></div>
+      <h3 class="big-name reveal blur">D. Prabin</h3>
+
+      <svg class="divider reveal" viewBox="0 0 240 24" aria-hidden="true">
+        <path class="draw" d="M2 12h96M142 12h96" stroke="url(#gold)" stroke-width="1" fill="none"/>
+        <path class="draw" d="M120 3v18M112 9h16" stroke="url(#gold)" stroke-width="1.4" fill="none"/>
+      </svg>
+
+      <div class="div-hearts reveal"><i>♥</i><i>♥</i><i>♥</i></div>
+      <p class="lead reveal">We warmly invite you to join us and bless the couple as they begin their beautiful journey of married life.</p>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="count" id="count">
+    <div class="wrap">
+      <p class="eyebrow gold reveal">Counting down to our big day</p>
+      <h3 class="sec-title reveal">Save the Date</h3>
+      <div class="cd reveal zoom" id="cd">
+        <div class="cd-box"><b data-u="d">00</b><span>Days</span></div>
+        <div class="cd-box"><b data-u="h">00</b><span>Hours</span></div>
+        <div class="cd-box"><b data-u="m">00</b><span>Minutes</span></div>
+        <div class="cd-box"><b data-u="s">00</b><span>Seconds</span></div>
+      </div>
+      <p class="cd-msg reveal" id="cdMsg">Monday, 28th December 2026</p>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section class="events" id="events">
+    <div class="stars" id="evStars"></div>
+    <div class="wrap">
+      <p class="eyebrow gold reveal">Celebrate with us</p>
+      <h3 class="sec-title light reveal">The Celebrations</h3>
+
+      <div class="cards">
+        <article class="ev-card reveal slide-l" data-tilt>
+          <div class="ev-shine"></div>
+          <div class="ev-icon">
+            <svg viewBox="0 0 64 64"><path d="M30 4h4v8h8v4h-8v6l14 9v29H16V31l14-9v-6h-8v-4h8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M27 60V44a5 5 0 0 1 10 0v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h4>Wedding Ceremony</h4>
+          <div class="ev-date"><b>28</b><span>Monday<br>December 2026</span></div>
+          <ul>
+            <li><i>🕥</i> 10:30 AM</li>
+            <li><i>📍</i> St. Antony's Church, Pullani</li>
+          </ul>
+          <div class="ev-actions">
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St.+Antony%27s+Church+Pullani">View Map</a>
+            <button class="btn ghost" data-cal="wedding">Add to Calendar</button>
+          </div>
+        </article>
+
+        <article class="ev-card reveal slide-r" data-tilt>
+          <div class="ev-shine"></div>
+          <div class="ev-icon">
+            <svg viewBox="0 0 64 64"><path d="M20 6h24l-2 16a10 10 0 0 1-20 0zM32 32v22M22 58h20M20 14h24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>Wedding Reception<small>Bride's Side</small></h4>
+          <div class="ev-date"><b>27</b><span>Sunday<br>December 2026</span></div>
+          <ul>
+            <li><i>🕔</i> 5:00 PM onwards</li>
+            <li><i>📍</i> St. Antony's Community Hall, Pullani</li>
+          </ul>
+          <div class="ev-actions">
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=St.+Antony%27s+Community+Hall+Pullani">View Map</a>
+            <button class="btn ghost" data-cal="reception">Add to Calendar</button>
+          </div>
+        </article>
+        <article class="ev-card wide reveal slide-r" data-tilt>
+          <div class="ev-shine"></div>
+          <div class="ev-icon">
+            <svg viewBox="0 0 64 64"><path d="M32 54C14 42 8 31 8 22a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 9-6 20-24 32z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>Wedding Reception<small>Groom's Side</small></h4>
+          <div class="ev-date"><b>28</b><span>Monday<br>December 2026</span></div>
+          <ul>
+            <li><i>🕓</i> 4:00 PM</li>
+            <li><i>📍</i> Jibin Auditorium, Choozhal</li>
+          </ul>
+          <div class="ev-actions">
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jibin+Auditorium+Choozhal">Reception Map</a>
+            <button class="btn ghost" data-cal="groom">Add to Calendar</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLESSING / CLOSING ============ -->
+  <section class="closing" id="closing">
+    <div class="hearts" id="heartsEnd"></div>
+    <div class="flora cl" data-speed="0.06"></div>
+    <div class="flora cr" data-speed="0.06"></div>
+    <div class="wrap narrow">
+      <div class="cross-orn reveal"><svg viewBox="0 0 40 56" width="34"><path d="M17 2h6v16h14v6H23v30h-6V24H3v-6h14z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <p class="lead big reveal">Your gracious presence and heartfelt blessings will make this special occasion even more memorable for our families.</p>
+      <p class="lead reveal">We look forward to celebrating this joyful occasion with you and your family.</p>
+
+      <p class="signoff reveal">With love and prayers,</p>
+      <p class="sign-name reveal blur">Anishma John <em>&</em> Family <span class="heart">♥</span></p>
+
+      <p class="final reveal zoom">Please join us and<br>bless the couple!</p>
+
+      <div class="share-row reveal">
+        <button class="btn" id="shareBtn">Share Invitation</button>
+        <button class="btn ghost dark" id="topBtn">Back to Top ↑</button>
+      </div>
+      <p class="tiny reveal">Made with love · 2026</p>
+    </div>
+  </section>
+</main>
+
+<!-- shared SVG gradient -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9cf85"/><stop offset=".5" stop-color="#b8913e"/><stop offset="1" stop-color="#e9cf85"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script src="js/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
